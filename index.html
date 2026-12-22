@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador de topografía y geomática</title>
+<meta name="claude:search" content="Laboratorio virtual 3D de topografía y geomática en español para ingeniería del agua. Azimut, poligonal, nivelación, curvas de nivel, perfil y excavación, Origen Nacional, GNSS, dron, cuenca, embalse y batimetría. Controles deslizantes, procedimiento con números, gráficas, retos corregidos y simulacro de examen con nota.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Simulador interactivo en 3D de topografía y geomática para ingeniería del agua: poligonal, nivelación, curvas de nivel, coordenadas, GNSS, cuencas, embalses y batimetría.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123B36'/%3E%3Cg fill='none' stroke-width='2.2'%3E%3Cpath d='M4 22C6 8 25 5 28 16S14 31 4 22Z' stroke='%23FFD35C'/%3E%3Cpath d='M10 20C11 12 22 11 23 17S14 25 10 20Z' stroke='%23FF8A3D'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#ficha" id="saltar">Ir a los controles</a>
+<div class="lab">
+  <nav class="riel" aria-label="Módulos del laboratorio">
+    <p class="marca" id="marca"></p>
+    <p class="curso" id="curso"></p>
+    <div id="lista"></div>
+  </nav>
+  <main>
+    <header class="movil">
+      <p class="marca" id="marca-movil"></p>
+      <label class="oculto" for="elegir">Módulo</label>
+      <select id="elegir"></select>
+    </header>
+    <article id="modulo">
+      <div class="mesa">
+        <div class="vista" id="vista">
+          <div id="escena">
+            <p class="sin3d" id="sin3d" hidden>Este navegador no pudo abrir la vista 3D. Los cálculos, las gráficas y los retos funcionan igual.</p>
+            <div class="botones3d" role="group" aria-label="Cámara">
+              <button type="button" data-cam="mas" aria-label="Acercar">+</button>
+              <button type="button" data-cam="menos" aria-label="Alejar">−</button>
+              <button type="button" data-cam="centro" aria-label="Centrar la vista"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <p class="viendo" id="viendo" aria-live="polite"></p>
+        <section class="ficha" id="ficha" tabindex="-1" aria-label="Controles y resultados">
+          <p class="unidad" id="unidad"></p>
+          <h1 id="titulo"></h1>
+          <p class="idea" id="idea"></p>
+          <div class="casos" id="casos" role="group" aria-label="Casos de ejemplo"></div>
+          <form id="controles" autocomplete="off"></form>
+          <p class="error" id="error" role="alert" hidden></p>
+          <div id="panel"></div>
+          <div id="resultados"></div>
+          <div id="revision"></div>
+          <div class="acciones" id="acciones"></div>
+        </section>
+      </div>
+      <div class="abajo">
+        <section id="graficas"></section>
+        <section id="modelo"></section>
+        <section class="ojo" id="ojo"></section>
+        <section id="reto"></section>
+      </div>
+    </article>
+    <article id="simulacro" hidden></article>
+    <article id="verificacion" hidden></article>
+    <footer id="pie"></footer>
+  </main>
+</div>
+<div id="informe" aria-hidden="true"></div>
+<p class="aviso" id="aviso" role="status" hidden></p>
+<script src="lib/three.min.js"></script>
+<script src="js/proyecto.js"></script>
+<script src="js/formato.js"></script>
+<script src="js/topo.js"></script>
+<script src="js/verificacion.js"></script>
+<script src="js/graficas.js"></script>
+<script src="js/escena3d.js"></script>
+<script src="js/campo.js"></script>
+<script src="js/simulacro.js"></script>
+<script src="js/app.js"></script>
+<!-- módulos -->
+<script src="js/modulos/01-rumbos.js"></script>
+<script src="js/modulos/02-escala.js"></script>
+<script src="js/modulos/03-poligonal.js"></script>
+<script src="js/modulos/04-area.js"></script>
+<script src="js/modulos/05-nivelacion.js"></script>
+<script src="js/modulos/06-taquimetria.js"></script>
+<script src="js/modulos/07-curvas.js"></script>
+<script src="js/modulos/08-perfil.js"></script>
+<script src="js/modulos/09-origen.js"></script>
+<script src="js/modulos/10-gnss.js"></script>
+<script src="js/modulos/11-dron.js"></script>
+<script src="js/modulos/12-cuenca.js"></script>
+<script src="js/modulos/13-embalse.js"></script>
+<script src="js/modulos/14-batimetria.js"></script>
+<!-- fin módulos -->
+<script>TOPO.abrir();</script>
+</body>
+</html>
