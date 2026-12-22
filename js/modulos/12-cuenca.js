@@ -3,6 +3,7 @@
   const { motor: M } = TOPO, { N, D } = M, n = 24;
   const CAU = { dos: [[[0.5, 1, 100], [0.46, 0.75, 108], [0.5, 0.55, 116], [0.3, 0.3, 132], [0.2, 0.05, 150]], [[0.5, 0.55, 116], [0.72, 0.32, 130], [0.8, 0.05, 150]]], uno: [[[0.45, 1, 100], [0.55, 0.7, 112], [0.4, 0.4, 126], [0.5, 0.1, 145]]], tres: [[[0.6, 1, 100], [0.55, 0.7, 110], [0.5, 0.4, 124], [0.55, 0.08, 146]], [[0.55, 0.7, 110], [0.25, 0.55, 122], [0.08, 0.35, 140]], [[0.5, 0.4, 124], [0.8, 0.25, 136], [0.92, 0.1, 150]]] }, MEM = {};
   const mde = (t) => MEM[t] || (MEM[t] = (() => { const h = M.terreno(CAU[t], 62, 0.02), z = M.rellenar(Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => { const u = (c + 0.5) / n, v = (r + 0.5) / n; return Number((h(u, v) + 1.2 * Math.sin(17 * u + 3) * Math.sin(13 * v) - 330 * Math.max(0, 0.12 - Math.min(u, 1 - u, v))).toFixed(2)); }))), d = M.d8(z), a = M.acumular(z, d); return { z, d, a }; })());
+  TOPO.mde = mde;
   TOPO.modulo({
     id: 'cuenca', grupo: 's3', unidad: 'U6', orden: 12, corto: 'Delimitar una cuenca', titulo: 'Delimitar una cuenca con un modelo de elevación',
     idea: 'El modelo es una tabla de alturas. En cada celda el agua pasa a la vecina con mayor caída; todas las que terminan llegando a un punto forman su cuenca.',

@@ -140,3 +140,8 @@ footer { padding: 18px 16px 34px; color: var(--tinta2); font-size: .9rem; border
 @media (max-width: 520px) { .sm-un div { grid-template-columns: minmax(0, 1fr) auto; } .sm-un i { grid-column: 1 / -1; grid-row: 2; } }
 
 #panel .conteo small { color: inherit; } #panel p small { color: var(--tinta2); }
+
+/* Niveles */
+.riel a .av { width: 7px; height: 7px; border-radius: 50%; background: #ff8a3d; display: inline-block; margin-left: 8px; vertical-align: middle; }
+.reto-t { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; } .nivel { display: flex; border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; } .nivel button { min-height: 40px; padding: 6px 14px; border: 0; background: transparent; } .nivel button[aria-pressed='true'] { background: var(--pri); color: var(--sobre); font-weight: 600; }
+.sm-ctx { border: 1px solid var(--linea); border-radius: 6px; padding: 16px 18px; display: grid; gap: 8px; } .sm-ctx p { max-width: 70ch; } .sm-op select:disabled { opacity: .5; }

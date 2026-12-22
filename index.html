@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Simulador de topografía y geomática</title>
-<meta name="claude:search" content="Laboratorio virtual 3D de topografía y geomática en español para ingeniería del agua. Azimut, poligonal, nivelación, curvas de nivel, perfil y excavación, Origen Nacional, GNSS, dron, cuenca, embalse y batimetría. Controles deslizantes, procedimiento con números, gráficas, retos corregidos y simulacro de examen con nota.">
+<meta name="claude:search" content="Laboratorio virtual 3D de topografía y geomática en español, nivel universitario, para ingeniería del agua. Poligonal, nivelación, mínimos cuadrados, elipse de error, diagrama de masas, Origen Nacional, Helmert, GNSS, dron, NDWI, kriging, cuencas, hidrograma, inundación, embalse y batimetría. Procedimiento con números, retos básicos y avanzados y simulacro de examen con caso integrador.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Simulador interactivo en 3D de topografía y geomática para ingeniería del agua: poligonal, nivelación, curvas de nivel, coordenadas, GNSS, cuencas, embalses y batimetría.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123B36'/%3E%3Cg fill='none' stroke-width='2.2'%3E%3Cpath d='M4 22C6 8 25 5 28 16S14 31 4 22Z' stroke='%23FFD35C'/%3E%3Cpath d='M10 20C11 12 22 11 23 17S14 25 10 20Z' stroke='%23FF8A3D'/%3E%3C/g%3E%3C/svg%3E">
@@ -67,10 +67,12 @@
 <script src="js/proyecto.js"></script>
 <script src="js/formato.js"></script>
 <script src="js/topo.js"></script>
+<script src="js/ajuste.js"></script>
 <script src="js/verificacion.js"></script>
 <script src="js/graficas.js"></script>
 <script src="js/escena3d.js"></script>
 <script src="js/campo.js"></script>
+<script src="js/avanzado.js"></script>
 <script src="js/simulacro.js"></script>
 <script src="js/app.js"></script>
 <!-- módulos -->
@@ -88,6 +90,15 @@
 <script src="js/modulos/12-cuenca.js"></script>
 <script src="js/modulos/13-embalse.js"></script>
 <script src="js/modulos/14-batimetria.js"></script>
+<script src="js/modulos/21-minimos.js"></script>
+<script src="js/modulos/22-elipse.js"></script>
+<script src="js/modulos/23-curva.js"></script>
+<script src="js/modulos/24-masas.js"></script>
+<script src="js/modulos/25-helmert.js"></script>
+<script src="js/modulos/26-ndwi.js"></script>
+<script src="js/modulos/27-kriging.js"></script>
+<script src="js/modulos/28-morfometria.js"></script>
+<script src="js/modulos/29-inundacion.js"></script>
 <!-- fin módulos -->
 <script>TOPO.abrir();</script>
 </body>
