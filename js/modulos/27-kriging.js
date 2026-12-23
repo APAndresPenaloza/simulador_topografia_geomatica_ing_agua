@@ -2,7 +2,7 @@
 (function () {
   const { motor: M } = TOPO, { N, D, frac } = M, n = 41, L = 20, P = [[2, 3, 62], [6, 15, 88], [10, 8, 75], [17, 4, 51], [14, 13, 96], [18, 17, 110], [3, 9, 70], [9, 18, 104], [12, 2, 58]];
   TOPO.modulo({
-    id: 'interpolacion', grupo: 's3', unidad: 'U6', av: 1, orden: 14.1, corto: 'Interpolar lluvia', titulo: 'Interpolación espacial: Thiessen, IDW y kriging',
+    id: 'interpolacion', grupo: 'comp', unidad: '', av: 1, orden: 40.7, corto: 'Interpolar lluvia', titulo: 'Interpolación espacial: Thiessen, IDW y kriging',
     idea: 'Hay nueve pluviómetros y hace falta la lluvia en toda la cuenca. El kriging usa cómo cambia la lluvia con la distancia para dar los pesos, y además dice cuánta incertidumbre hay en cada sitio.',
     controles: [
       { id: 'm', et: 'Método del mapa', tipo: 'lista', ini: 'k', ops: [['t', 'Thiessen'], ['i', 'Inverso de la distancia (IDW)'], ['k', 'Kriging ordinario'], ['s', 'Incertidumbre del kriging']] }, { id: 'x', et: 'Este del punto', un: 'km', min: 0, max: L, paso: 0.1, ini: 11 }, { id: 'y', et: 'Norte del punto', un: 'km', min: 0, max: L, paso: 0.1, ini: 12 }, { id: 'p', et: 'Potencia del IDW', un: '', min: 0.5, max: 6, paso: 0.1, ini: 2 }, { id: 'pe', et: 'Pepita del variograma', un: 'mm²', min: 0, max: 200, paso: 5, ini: 10 }, { id: 'me', et: 'Meseta', un: 'mm²', min: 210, max: 1500, paso: 10, ini: 700 }, { id: 'al', et: 'Alcance', un: 'km', min: 3, max: 40, paso: 0.5, ini: 18 }, { id: 'v', et: 'Lluvia del pluviómetro 5', un: 'mm', min: 20, max: 250, paso: 1, ini: 96 },

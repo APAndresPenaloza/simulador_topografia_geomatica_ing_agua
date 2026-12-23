@@ -10,7 +10,7 @@
   // Sección compuesta: el cauce y la llanura se calculan por separado y se suman; con un solo radio hidráulico el caudal bajaría al pasar la banca.
   const gasto = (h, m) => { const q = base(), t = sec(h), pa = [0, 2].map((k) => { const a = t.s[k] / q.L, p = t.s[k + 1] / q.L, R = p ? a / p : 0; return { a, p, R, Q: p ? M.manning(m, q.S, a, R) : 0 }; }); return { ...t, pa, a: pa[0].a + pa[1].a, Q: pa[0].Q + pa[1].Q }; };
   TOPO.modulo({
-    id: 'inundacion', grupo: 's3', unidad: 'U6', av: 1, orden: 14.3, corto: 'Mancha de inundación', titulo: 'Mancha de inundación sobre el modelo de elevación',
+    id: 'inundacion', grupo: 'comp', unidad: '', av: 1, orden: 40.9, corto: 'Mancha de inundación', titulo: 'Mancha de inundación sobre el modelo de elevación',
     idea: 'A cada celda se le resta la cota del cauce al que drena: esa es su altura sobre el río. Con Manning se halla el nivel que alcanza una crecida, y se inunda todo lo que está más bajo.',
     controles: [
       { id: 'Q', et: 'Caudal de la crecida', un: 'm³/s', min: 5, max: 1500, log: 1, ini: 250 }, { id: 'm', et: 'Rugosidad de Manning n', un: '', min: 0.025, max: 0.12, paso: 0.001, ini: 0.045 }, { id: 'bl', et: 'Margen de seguridad', un: 'm', min: 0, max: 2, paso: 0.1, ini: 0.5, ayuda: 'Se suma al nivel para marcar la zona de amenaza.' }, { id: 'eq', et: 'Curvas de nivel cada', tipo: 'lista', ini: 1, ops: [[0.5, '0,5 m'], [1, '1 m'], [2, '2 m']] },

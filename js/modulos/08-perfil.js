@@ -1,8 +1,8 @@
-/* U4. Perfil longitudinal, rasante de una tubería y volumen de excavación por áreas medias. */
+/* U5. Perfil longitudinal, rasante de una tubería y volumen de excavación por áreas medias. */
 (function () {
   const { motor: M } = TOPO, { N, D, frac } = M, PAS = 20, TE = { suave: [52, 51.4, 50.9, 50.1, 49.6, 48.9, 48.5], loma: [50.5, 51.2, 52.3, 52.6, 51.5, 50.2, 49], plano: [50.1, 50, 50.05, 49.95, 50, 49.9, 49.95] }, ab = (i) => `K0+${String(i * PAS).padStart(3, '0')}`;
   TOPO.modulo({
-    id: 'perfil', grupo: 's2', unidad: 'U4', orden: 8, corto: 'Perfil y excavación', titulo: 'Perfil, rasante y volumen de zanja',
+    id: 'perfil', grupo: 's3', unidad: 'U5', orden: 9, corto: 'Perfil y excavación', titulo: 'Perfil, rasante y volumen de zanja',
     idea: 'El terreno sube y baja, pero la tubería necesita una pendiente constante. La diferencia entre las dos líneas, en cada abscisa, es lo que hay que excavar.',
     controles: [
       { id: 't', et: 'Terreno', tipo: 'lista', ini: 'suave', ops: [['suave', 'Baja suavemente'], ['loma', 'Con una loma'], ['plano', 'Casi plano']] }, { id: 'h0', et: 'Profundidad en K0+000', un: 'm', min: 0.5, max: 4, paso: 0.05, ini: 1.4 }, { id: 'S', et: 'Pendiente de la tubería', un: '%', min: 0.1, max: 5, paso: 0.05, ini: 2.9 },

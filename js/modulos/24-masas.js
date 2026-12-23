@@ -7,7 +7,7 @@
     const ac = [0]; Vc.forEach((v, i) => ac.push(ac[i] + v * fc - Vr[i])); const s = (q) => q.reduce((x, y) => x + y, 0); return { h, Ac, Ar, Vc, Vr, paso, ac, tc: s(Vc), tr: s(Vr) };
   };
   TOPO.modulo({
-    id: 'masas', grupo: 's2', unidad: 'U4', av: 1, orden: 8.2, corto: 'Diagrama de masas', titulo: 'Corte, relleno y diagrama de masas',
+    id: 'masas', grupo: 'comp', unidad: '', av: 1, orden: 40.4, corto: 'Diagrama de masas', titulo: 'Corte, relleno y diagrama de masas',
     idea: 'Lo que se excava en un tramo puede llenar otro. El diagrama suma corte menos relleno a lo largo del eje: si termina en cero, no hay que traer ni botar material.',
     controles: [
       { id: 't', et: 'Terreno', tipo: 'lista', ini: 'ondulado', ops: [['ondulado', 'Ondulado'], ['ladera', 'Ladera pareja'], ['vaguada', 'Cruce de una vaguada']] }, { id: 'c0', et: 'Cota de rasante en K0+000', un: 'm', min: 26, max: 36, paso: 0.05, ini: 32 }, { id: 'S', et: 'Pendiente de la rasante, bajando', un: '%', min: 0, max: 4, paso: 0.05, ini: 1 }, { id: 'b', et: 'Ancho de la explanación', un: 'm', min: 2, max: 12, paso: 0.5, ini: 5 }, { id: 'zc', et: 'Talud de corte', un: 'H:1V', min: 0, max: 2, paso: 0.25, ini: 0.5 }, { id: 'zr', et: 'Talud de relleno', un: 'H:1V', min: 1, max: 3, paso: 0.25, ini: 1.5 }, { id: 'fc', et: 'Relleno compacto por m³ de corte', un: '', min: 0.7, max: 1, paso: 0.01, ini: 0.88, ayuda: 'Factor de compactación: depende del suelo.' },

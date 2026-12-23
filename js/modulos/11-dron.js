@@ -1,8 +1,8 @@
-/* U5. Plan de vuelo fotogramétrico con dron. */
+/* U6. Plan de vuelo fotogramétrico con dron. */
 (function () {
   const { motor: M } = TOPO, { N, D, frac } = M, CAM = { una: ['Sensor de 1 pulgada, 20 Mpx', 13.2, 8.8, 8.8, 5472, 3648], cuatro: ['Sensor 4/3, 20 Mpx', 17.3, 13, 12.3, 5280, 3956], peq: ['Sensor de 1/2,3 pulgadas, 12 Mpx', 6.17, 4.55, 4.5, 4000, 3000] };
   TOPO.modulo({
-    id: 'dron', grupo: 's3', unidad: 'U5', orden: 11, corto: 'Vuelo con dron', titulo: 'Fotogrametría con dron',
+    id: 'dron', grupo: 's3', unidad: 'U6', orden: 14, corto: 'Vuelo con dron', titulo: 'Fotogrametría con dron',
     idea: 'Volar más bajo da más detalle, pero cada foto cubre menos y hacen falta más. El plan de vuelo busca el equilibrio.',
     controles: [
       { id: 'c', et: 'Cámara', tipo: 'lista', ini: 'una', ops: Object.entries(CAM).map(([k, v]) => [k, v[0]]), ayuda: 'Medidas típicas: usa las de la ficha de tu equipo.' }, { id: 'H', et: 'Altura sobre el terreno', un: 'm', min: 20, max: 120, paso: 1, ini: 80 }, { id: 'pl', et: 'Traslapo entre fotos seguidas', un: '%', min: 50, max: 90, paso: 1, ini: 80 }, { id: 'pt', et: 'Traslapo entre líneas', un: '%', min: 40, max: 85, paso: 1, ini: 70 },

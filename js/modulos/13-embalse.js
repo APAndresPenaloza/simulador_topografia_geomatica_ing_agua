@@ -1,9 +1,9 @@
-/* U6. Curvas cota-área-volumen de un embalse. */
+/* U5. Curvas cota-área-volumen de un embalse. */
 (function () {
   const { motor: M } = TOPO, { N, D, frac } = M, n = 49, ce = 10, COR = 130;
   const H = M.terreno([[[0.48, 1, 100], [0.55, 0.7, 107], [0.42, 0.4, 117], [0.5, 0, 138]], [[0.55, 0.7, 107], [0.8, 0.45, 122], [0.95, 0.25, 140]]], 95, 0.07), Z = Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => H((c + 0.5) / n, (r + 0.5) / n))), Z0 = Math.min(...Z.flat());
   TOPO.modulo({
-    id: 'embalse', grupo: 's3', unidad: 'U6', orden: 13, corto: 'Volumen de un embalse', titulo: 'Embalse: cota, área y volumen',
+    id: 'embalse', grupo: 's3', unidad: 'U5', orden: 11, corto: 'Volumen de un embalse', titulo: 'Embalse: cota, área y volumen',
     idea: 'Cada curva de nivel es la orilla del embalse a esa altura. Con el área que encierra cada curva se arma el volumen, tajada por tajada.',
     controles: [
       { id: 'h', et: 'Nivel del agua', un: 'm', min: 102, max: COR, paso: 0.5, ini: 118 }, { id: 'eq', et: 'Alto de cada tajada', tipo: 'lista', ini: 2, ops: [[1, '1 m'], [2, '2 m'], [5, '5 m'], [10, '10 m']] }, { id: 'bl', et: 'Borde libre exigido', un: 'm', min: 0.5, max: 5, paso: 0.5, ini: 2 },

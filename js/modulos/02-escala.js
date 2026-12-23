@@ -2,7 +2,7 @@
 (function () {
   const { motor: M } = TOPO, { N, D, frac } = M, ESC = [500, 1000, 2000, 5000, 10000, 25000, 50000], e0 = (x) => D(x, 0);
   TOPO.modulo({
-    id: 'escala', grupo: 's1', unidad: 'U1', orden: 2, corto: 'Escala del plano', titulo: 'Escala y medidas sobre el plano',
+    id: 'escala', grupo: 's1', unidad: 'U1', orden: 1, corto: 'Escala del plano', titulo: 'Escala y medidas sobre el plano',
     idea: 'Una escala 1:2.000 dice que cada centímetro del plano son 2.000 cm del terreno. Las áreas crecen con el cuadrado de ese número.',
     controles: [
       { id: 'E', et: 'Escala', tipo: 'lista', ini: 2000, ops: ESC.map((x) => [x, `1:${e0(x)}`]) },

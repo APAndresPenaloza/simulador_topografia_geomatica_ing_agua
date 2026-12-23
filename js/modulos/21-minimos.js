@@ -2,7 +2,7 @@
 (function () {
   const { motor: M } = TOPO, { N, D, frac } = M, NOM = ['BM', 'P1', 'P2', 'P3'], LIN = [[0, 1, 1.2, 4.2316], [1, 2, 0.9, 3.0872], [2, 3, 1.4, -5.4561], [3, 0, 1.1, -1.8602], [1, 3, 1.6, -2.3745], [0, 2, 1.9, 7.3224]], et = (i) => `${NOM[LIN[i][0]]}→${NOM[LIN[i][1]]}`;
   TOPO.modulo({
-    id: 'minimos', grupo: 's1', unidad: 'U2', av: 1, orden: 4.1, corto: 'Mínimos cuadrados', titulo: 'Ajuste de una red por mínimos cuadrados',
+    id: 'minimos', grupo: 'comp', unidad: '', av: 1, orden: 40.1, corto: 'Mínimos cuadrados', titulo: 'Ajuste de una red por mínimos cuadrados',
     idea: 'Con más medidas de las necesarias, ninguna solución las cumple todas. El ajuste busca las cotas que hacen mínima la suma ponderada de los residuos al cuadrado, y permite detectar la medida mala.',
     controles: [
       { id: 'g', et: 'Error grosero que se agrega', un: 'mm', min: -80, max: 80, paso: 1, ini: 0 }, { id: 'i', et: 'Línea con el error', tipo: 'lista', ini: 4, ops: LIN.map((_, i) => [i, et(i)]) }, { id: 's', et: 'Precisión del equipo, σ por √km', un: 'mm', min: 1, max: 12, paso: 0.5, ini: 4, ayuda: 'Peso de cada línea: 1 ÷ (σ²·L).' }, { id: 'q', et: 'Quitar una línea del ajuste', tipo: 'lista', ini: -1, ops: [[-1, 'Ninguna'], ...LIN.map((_, i) => [i, et(i)])] }, { id: 'c0', et: 'Cota de BM', un: 'm', min: 0, max: 500, paso: 0.001, ini: 100 },

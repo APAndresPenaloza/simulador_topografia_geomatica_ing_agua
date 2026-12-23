@@ -1,9 +1,9 @@
-/* U5. GNSS: geometría de satélites (DOP) y paso de altura elipsoidal a cota. */
+/* U6. GNSS: geometría de satélites (DOP) y paso de altura elipsoidal a cota. */
 (function () {
   const { motor: M } = TOPO, { N, D } = M;
   const SAT = { abierto: [[20, 72], [62, 26], [110, 46], [158, 16], [205, 55], [250, 21], [300, 40], [342, 12]], canon: [[2, 62], [12, 38], [351, 24], [181, 66], [174, 41], [187, 21]], monte: [[40, 50], [55, 64], [70, 44], [86, 58], [60, 33], [98, 40]] };
   TOPO.modulo({
-    id: 'gnss', grupo: 's3', unidad: 'U5', orden: 10, corto: 'GNSS y altura', titulo: 'GNSS: satélites, precisión y altura',
+    id: 'gnss', grupo: 's3', unidad: 'U6', orden: 13, corto: 'GNSS y altura', titulo: 'GNSS: satélites, precisión y altura',
     idea: 'El receptor calcula su posición con distancias a satélites. Si están bien repartidos en el cielo, el error se queda pequeño; si están amontonados, se multiplica.',
     controles: [
       { id: 'c', et: 'Lugar', tipo: 'lista', ini: 'abierto', ops: [['abierto', 'Campo abierto'], ['canon', 'Cañón de río, norte a sur'], ['monte', 'Ladera que tapa medio cielo']] }, { id: 'm', et: 'Máscara de elevación', un: '°', min: 5, max: 40, paso: 1, ini: 10, ayuda: 'Se ignoran los satélites más bajos que este ángulo.' },

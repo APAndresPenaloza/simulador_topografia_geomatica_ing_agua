@@ -1,10 +1,10 @@
-/* U2. Poligonal cerrada alrededor de un humedal: cierre angular, cierre lineal y compensación por brújula (Bowditch). */
+/* U3. Poligonal cerrada alrededor de un humedal: cierre angular, cierre lineal y compensación por brújula (Bowditch). */
 (function () {
   const { motor: M } = TOPO, { N, D, S, gms, frac } = M, V = ['A', 'B', 'C', 'D', 'E'];
   const BASE = [[0, 0], [-35, 95], [45, 160], [140, 110], [120, 5]]; // horario, en metros; terreno inventado
   const verdad = (k) => { const P = BASE.map((q) => [q[0] * k, q[1] * k]), n = 5, az = P.map((a, i) => M.azimut(a, P[(i + 1) % n])); return { P, d: P.map((a, i) => M.dist(a, P[(i + 1) % n])), az0: az[0], ang: P.map((a, i) => M.norm(180 + az[(i + 4) % n] - az[i])) }; };
   TOPO.modulo({
-    id: 'poligonal', grupo: 's1', unidad: 'U2', orden: 3, corto: 'Poligonal cerrada', titulo: 'Poligonal cerrada y su compensación',
+    id: 'poligonal', grupo: 's2', unidad: 'U3', orden: 5, corto: 'Poligonal cerrada', titulo: 'Poligonal cerrada y su compensación',
     idea: 'Si sales de un punto y vuelves a él, las sumas deben dar cero. Lo que falta es el error de cierre, y se reparte según el largo de cada lado.',
     controles: [
       { id: 'ea', et: 'Error al medir un ángulo', un: '″', min: -300, max: 300, paso: 5, ini: 40 }, { id: 'v', et: 'Ángulo con error', tipo: 'lista', ini: 2, ops: V.map((x, i) => [i, `Vértice ${x}`]) },

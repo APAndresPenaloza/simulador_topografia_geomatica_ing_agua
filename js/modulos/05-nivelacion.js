@@ -1,8 +1,8 @@
-/* U3. Nivelación geométrica compuesta entre dos puntos de cota conocida. */
+/* U4. Nivelación geométrica compuesta entre dos puntos de cota conocida. */
 (function () {
   const { motor: M } = TOPO, { N, D, S } = M, PT = ['BM₁', 'C₁', 'C₂', 'BM₂'], mir = (id, et, ini) => ({ id, et, un: 'm', min: 0, max: 4, paso: 0.001, ini });
   TOPO.modulo({
-    id: 'nivelacion', grupo: 's2', unidad: 'U3', orden: 5, corto: 'Nivelación geométrica', titulo: 'Nivelación geométrica compuesta',
+    id: 'nivelacion', grupo: 's2', unidad: 'U4', orden: 6, corto: 'Nivelación geométrica', titulo: 'Nivelación geométrica compuesta',
     idea: 'El nivel traza una horizontal. Lo que se lee en la mira de atrás se suma para subir hasta esa línea y lo de adelante se resta para bajar al punto nuevo.',
     controles: [
       { id: 'c0', et: 'Cota de BM₁', un: 'm', min: 0, max: 200, paso: 0.001, ini: 25 }, mir('m1', 'Vista atrás V+ en BM₁', 2.845), mir('v1', 'Vista adelante V− en C₁', 0.932), mir('m2', 'V+ en C₁', 2.51), mir('v2', 'V− en C₂', 1.204), mir('m3', 'V+ en C₂', 1.118), mir('v3', 'V− en BM₂', 2.365),

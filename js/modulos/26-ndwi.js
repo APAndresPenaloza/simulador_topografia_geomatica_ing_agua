@@ -7,7 +7,7 @@
   const indice = (p) => { const m = MAPA(p.tu); return m.map((f, r) => f.map((k, c) => { const q = RU[r * n + c], b = [1, 2, 3].map((j) => Math.max(0.004, CL[k][j] * (1 + (p.ru / 100) * q[j - 1]))); return { k, b, v: F[p.i](...b) }; })); };
   const conf = (I, u) => { let a = 0, b = 0, c = 0, d = 0; I.forEach((f) => f.forEach((q) => { const e = q.v > u; if (esA(q.k)) e ? a++ : c++; else e ? b++ : d++; })); return { a, b, c, d, og: (a + d) / (a + b + c + d), ka: M.kappa(a, b, c, d) }; };
   TOPO.modulo({
-    id: 'ndwi', grupo: 's3', unidad: 'U5', av: 1, orden: 11.2, corto: 'Agua desde satélite', titulo: 'Detectar agua en una imagen de satélite',
+    id: 'ndwi', grupo: 'comp', unidad: '', av: 1, orden: 40.6, corto: 'Agua desde satélite', titulo: 'Detectar agua en una imagen de satélite',
     idea: 'El agua refleja algo de verde y casi nada de infrarrojo. Un índice compara las dos bandas, un umbral separa agua de tierra y la matriz de confusión dice cuánto acierta.',
     controles: [
       { id: 'i', et: 'Índice', tipo: 'lista', ini: 'ndwi', ops: [['ndwi', 'NDWI: verde e infrarrojo cercano'], ['mndwi', 'MNDWI: verde y onda corta']] }, { id: 'u', et: 'Umbral', un: '', min: -0.8, max: 0.8, paso: 0.01, ini: 0 }, { id: 'tu', et: 'El río trae mucho sedimento', tipo: 'si', ini: true }, { id: 'ru', et: 'Variación de la reflectancia', un: '%', min: 0, max: 40, paso: 1, ini: 12 }, { id: 'px', et: 'Tamaño del píxel', tipo: 'lista', ini: 10, ops: [[3, '3 m'], [10, '10 m'], [20, '20 m'], [30, '30 m']] },

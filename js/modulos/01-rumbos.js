@@ -1,8 +1,8 @@
-/* U1. Azimut, rumbo y proyecciones. */
+/* U2. Azimut, rumbo y proyecciones. */
 (function () {
   const { motor: M } = TOPO, { N, D, gms, frac } = M;
   TOPO.modulo({
-    id: 'rumbos', grupo: 's1', unidad: 'U1', orden: 1, corto: 'Azimut y rumbo', titulo: 'Azimut, rumbo y proyecciones',
+    id: 'rumbos', grupo: 's1', unidad: 'U2', orden: 3, corto: 'Azimut y rumbo', titulo: 'Azimut, rumbo y proyecciones',
     idea: 'Una dirección y una distancia bastan para ubicar un punto: el seno del azimut da cuánto avanzas al este y el coseno, cuánto al norte.',
     controles: [
       { id: 'az', et: 'Azimut de A a B', un: '°', min: 0, max: 360, paso: 0.5, ini: 125 },

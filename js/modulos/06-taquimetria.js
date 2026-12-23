@@ -1,8 +1,8 @@
-/* U3. Nivelación trigonométrica con estación total. */
+/* U4. Nivelación trigonométrica con estación total. */
 (function () {
   const { motor: M } = TOPO, { N, D, gms, frac } = M;
   TOPO.modulo({
-    id: 'trigonometrica', grupo: 's2', unidad: 'U3', orden: 6, corto: 'Estación total', titulo: 'Estación total: distancia y desnivel',
+    id: 'trigonometrica', grupo: 's2', unidad: 'U4', orden: 7, corto: 'Estación total', titulo: 'Estación total: distancia y desnivel',
     idea: 'La estación mide una distancia inclinada y un ángulo. El coseno da la distancia horizontal, que va al plano, y el seno da la subida.',
     controles: [
       { id: 'DI', et: 'Distancia inclinada', un: 'm', min: 10, max: 3000, log: 1, ini: 150 }, { id: 'a', et: 'Ángulo de elevación', un: '°', min: -35, max: 35, paso: 0.1, ini: 12, ayuda: 'Desde la horizontal. Es 90° menos el ángulo cenital.' },

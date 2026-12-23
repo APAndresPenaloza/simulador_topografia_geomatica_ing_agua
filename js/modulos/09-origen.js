@@ -1,8 +1,8 @@
-/* U5. De latitud y longitud a coordenadas planas: MAGNA-SIRGAS / Origen Nacional. */
+/* U6. De latitud y longitud a coordenadas planas: MAGNA-SIRGAS / Origen Nacional. */
 (function () {
   const { motor: M } = TOPO, { N, D, gms, frac } = M, geo = (x, a, b) => `${gms(Math.abs(x), 2)} ${x >= 0 ? a : b}`;
   TOPO.modulo({
-    id: 'origen', grupo: 's3', unidad: 'U5', orden: 9, corto: 'Origen Nacional', titulo: 'De latitud y longitud al Origen Nacional',
+    id: 'origen', grupo: 's3', unidad: 'U6', orden: 12, corto: 'Origen Nacional', titulo: 'De latitud y longitud al Origen Nacional',
     idea: 'La Tierra es curva y el plano no: al proyectar, las distancias cambian un poco. El factor de escala dice cuánto en cada lugar.',
     controles: [
       { id: 'la', et: 'Latitud', un: '°', min: -4.5, max: 13.5, paso: 0.0001, ini: 11.2408, ayuda: 'Negativa al sur del ecuador.' }, { id: 'lo', et: 'Longitud', un: '°', min: -82, max: -66.5, paso: 0.0001, ini: -74.199, ayuda: 'Negativa: Colombia está al oeste de Greenwich.' },

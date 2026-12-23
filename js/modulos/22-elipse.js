@@ -3,7 +3,7 @@
   const { motor: M } = TOPO, { N, D, gms, frac } = M, RO = 206264.806;
   const G = (() => { let s = 7; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return Array.from({ length: 160 }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); })();
   TOPO.modulo({
-    id: 'elipse', grupo: 's1', unidad: 'U2', av: 1, orden: 4.2, corto: 'Elipse de error', titulo: 'Propagación de errores y elipse de error',
+    id: 'elipse', grupo: 'comp', unidad: '', av: 1, orden: 40.2, corto: 'Elipse de error', titulo: 'Propagación de errores y elipse de error',
     idea: 'La distancia y el ángulo se miden con incertidumbre, y las dos pasan a las coordenadas. El resultado es una elipse: el error no es igual en todas las direcciones.',
     controles: [
       { id: 'd', et: 'Distancia inclinada', un: 'm', min: 20, max: 3000, log: 1, ini: 600 }, { id: 'az', et: 'Azimut', un: '°', min: 0, max: 360, paso: 1, ini: 60 }, { id: 'v', et: 'Ángulo de elevación', un: '°', min: -30, max: 30, paso: 0.5, ini: 5 }, { id: 'a', et: 'Error constante del distanciómetro', un: 'mm', min: 0.5, max: 10, paso: 0.5, ini: 2 }, { id: 'b', et: 'Error proporcional', un: 'ppm', min: 0, max: 10, paso: 0.5, ini: 2 },

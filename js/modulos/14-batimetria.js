@@ -1,8 +1,8 @@
-/* U6. Batimetría de una sección de río y caudal por Manning. */
+/* U5. Batimetría de una sección de río y caudal por Manning. */
 (function () {
   const { motor: M } = TOPO, { N, D, frac } = M, prof = (h, i, ini) => ({ id: 'h' + i, et: `Profundidad en la vertical ${i}`, un: 'm', min: 0, max: 8, paso: 0.05, ini });
   TOPO.modulo({
-    id: 'batimetria', grupo: 's3', unidad: 'U6', orden: 14, corto: 'Batimetría de un río', titulo: 'Batimetría y sección de un río',
+    id: 'batimetria', grupo: 's3', unidad: 'U5', orden: 10, corto: 'Batimetría de un río', titulo: 'Batimetría y sección de un río',
     idea: 'Desde una lancha se mide la profundidad cada cierta distancia. Con esos puntos se dibuja el fondo y se sabe cuánta agua cabe y cuánta pasa.',
     controles: [
       { id: 'B', et: 'Ancho del río', un: 'm', min: 6, max: 200, paso: 1, ini: 36 }, ...[1.2, 2.6, 3.4, 2.1, 0.9].map((x, i) => prof(0, i + 1, x)), { id: 'z', et: 'Cota del agua', un: 'm', min: 0, max: 100, paso: 0.1, ini: 12.5 },

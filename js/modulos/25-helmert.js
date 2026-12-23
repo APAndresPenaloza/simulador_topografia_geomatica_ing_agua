@@ -2,7 +2,7 @@
 (function () {
   const { motor: M } = TOPO, { N, D, gms, frac } = M, P = [[120, 80], [880, 140], [820, 690], [160, 610], [480, 380]], RU = [[1.1, -0.7], [-0.9, 0.8], [0.6, 1.0], [-1.2, -0.5], [0.4, -0.6]], NO = ['1', '2', '3', '4', '5'];
   TOPO.modulo({
-    id: 'helmert', grupo: 's3', unidad: 'U5', av: 1, orden: 11.1, corto: 'Transformar coordenadas', titulo: 'Transformación de coordenadas: Helmert y afín',
+    id: 'helmert', grupo: 'comp', unidad: '', av: 1, orden: 40.5, corto: 'Transformar coordenadas', titulo: 'Transformación de coordenadas: Helmert y afín',
     idea: 'Un plano viejo en coordenadas locales se lleva al sistema oficial con puntos que se conocen en los dos. Es una transformación lineal más una traslación, ajustada por mínimos cuadrados.',
     controles: [
       { id: 'm', et: 'Modelo', tipo: 'lista', ini: 'h', ops: [['h', 'Helmert: giro, escala y traslación'], ['a', 'Afín: seis parámetros']] }, { id: 'g', et: 'Giro verdadero', un: '°', min: -45, max: 45, paso: 0.1, ini: 12.5 }, { id: 'k', et: 'Factor de escala verdadero', un: '', min: 0.99, max: 1.01, paso: 0.0001, ini: 0.9994 }, { id: 'r', et: 'Ruido de las medidas', un: 'cm', min: 0, max: 20, paso: 0.5, ini: 2 },

@@ -7,7 +7,7 @@
   TOPO.modulo = (m) => { TOPO.MODULOS = TOPO.MODULOS.filter((x) => x.id !== m.id).concat([m]); (m.casos || []).forEach((c) => TOPO.CASOS.push({ grupo: 'modulo', ...c })); };
   if (typeof document === 'undefined') return; // en node solo se registran los módulos
   const $ = (id) => document.getElementById(id), CLAVE = 'topo-lab-1' + location.pathname.replace(/index\.html$/, ''); // aparte por página: dos laboratorios en el mismo sitio no se mezclan
-  const GRUPOS = [['s1', 'Seguimiento 1'], ['s2', 'Seguimiento 2'], ['s3', 'Seguimiento 3']];
+  const GRUPOS = [['s1', 'Seguimiento 1'], ['s2', 'Seguimiento 2'], ['s3', 'Seguimiento 3'], ['comp', 'Complementarios (fuera del programa)']];
   const embebido = (() => { try { return G.self !== G.top; } catch (e) { return true; } })();
   let M = null, p = {}, r = null, hay3d = false, pend = 0, guardado = {}, spec = [], retoAct = null;
   try { guardado = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { /* sin almacenamiento */ }
@@ -20,9 +20,9 @@
     const P = TOPO.PROYECTO || {}; TOPO.MODULOS.sort((a, b) => a.orden - b.orden);
     document.title = P.titulo; $('marca').textContent = $('marca-movil').textContent = P.titulo; $('curso').textContent = [P.curso, P.institucion].filter(Boolean).join(', ');
     const grupos = GRUPOS.map(([g, t]) => [t, TOPO.MODULOS.filter((m) => m.grupo === g)]).filter((x) => x[1].length);
-    $('lista').innerHTML = grupos.map(([t, ms]) => `<h2>${t}</h2><ul>${ms.map((m) => `<li><a href="#${m.id}" data-id="${m.id}"><span>${m.unidad || ''}</span><div>${rico(m.corto)}${m.av ? '<i class="av" title="Avanzado"></i><b class="oculto"> (avanzado)</b>' : ''}</div></a></li>`).join('')}</ul>`).join('') + '<ul class="extra"><li><a href="#simulacro" data-id="simulacro"><span></span>Simulacro de examen</a></li><li><a href="#verificacion" data-id="verificacion"><span></span>Verificación</a></li></ul>';
-    $('elegir').innerHTML = grupos.map(([t, ms]) => `<optgroup label="${t}">${ms.map((m) => `<option value="${m.id}">${m.unidad ? m.unidad + '. ' : ''}${esc(F.plano(m.corto))}${m.av ? ' (avanzado)' : ''}</option>`).join('')}</optgroup>`).join('') + '<option value="simulacro">Simulacro de examen</option><option value="verificacion">Verificación del motor</option>';
-    $('elegir').onchange = (e) => { location.hash = e.target.value; };
+    $('lista').innerHTML = grupos.map(([t, ms]) => `<h2>${t}</h2><ul>${ms.map((m) => `<li><a href="#${m.id}" data-id="${m.id}"><span>${m.unidad || ''}</span><div>${rico(m.corto)}${m.av ? '<i class="av" title="Avanzado"></i><b class="oculto"> (avanzado)</b>' : ''}</div></a></li>`).join('')}</ul>`).join('') + '<ul class="extra"><li><a href="#simulacro" data-id="simulacro"><span></span>Simulacro de examen</a></li>' + (P.examen ? `<li><a href="${P.examen}" target="_blank" rel="noopener"><span></span>Examen por seguimientos ↗</a></li>` : '') + '<li><a href="#verificacion" data-id="verificacion"><span></span>Verificación</a></li></ul>';
+    $('elegir').innerHTML = grupos.map(([t, ms]) => `<optgroup label="${t}">${ms.map((m) => `<option value="${m.id}">${m.unidad ? m.unidad + '. ' : ''}${esc(F.plano(m.corto))}${m.av ? ' (avanzado)' : ''}</option>`).join('')}</optgroup>`).join('') + '<option value="simulacro">Simulacro de examen</option>' + (P.examen ? '<option value="examen">Examen por seguimientos ↗</option>' : '') + '<option value="verificacion">Verificación del motor</option>';
+    $('elegir').onchange = (e) => { if (e.target.value === 'examen') { G.open(P.examen, '_blank', 'noopener'); marcar(decodeURIComponent(location.hash.slice(1)).split(';')[0]); return; } location.hash = e.target.value; };
     $('saltar').onclick = (e) => { e.preventDefault(); $('ficha').focus(); };
     hay3d = TOPO.tres.iniciar($('escena')); $('sin3d').hidden = hay3d;
     document.querySelectorAll('[data-cam]').forEach((b) => { b.onclick = () => ({ mas: () => TOPO.tres.acercar(0.85), menos: () => TOPO.tres.acercar(1.18), centro: TOPO.tres.centrar }[b.dataset.cam]()); });
@@ -39,7 +39,7 @@
   const otra = (id) => { marcar(id); ['modulo', 'verificacion', 'simulacro'].forEach((x) => { $(x).hidden = x !== id; }); G.scrollTo(0, 0); };
   function mostrar(m, q) {
     const otro = M !== m; M = m; p = limpio(m, q || (guardado.p || {})[m.id]); marcar(m.id); $('verificacion').hidden = $('simulacro').hidden = true; $('modulo').hidden = false; document.body.classList.toggle('sin-escena', !hay3d || !m.escena);
-    $('unidad').textContent = m.unidad ? `Unidad ${m.unidad.replace('U', '')}${m.av ? ', avanzado' : ''}` : ''; $('titulo').innerHTML = rico(m.titulo); $('idea').innerHTML = rico(m.idea);
+    $('unidad').textContent = m.unidad ? `Unidad ${m.unidad.replace('U', '')}${m.av ? ', avanzado' : ''}` : m.grupo === 'comp' ? 'Tema complementario, fuera del programa' : ''; $('titulo').innerHTML = rico(m.titulo); $('idea').innerHTML = rico(m.idea);
     $('casos').innerHTML = (m.escenarios || []).map(([n], i) => `<button type="button" data-caso="${i}">${rico(n)}</button>`).join('');
     $('ojo').innerHTML = m.ojo ? `<h2>Error común</h2><p>${rico(m.ojo)}</p>` : ''; retoAct = null; $('reto').innerHTML = '';
     pintarControles(); calcular(true); if (m.reto) nuevoReto();

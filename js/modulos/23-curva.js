@@ -2,7 +2,7 @@
 (function () {
   const { motor: M } = TOPO, { N, D, gms, frac } = M, K = (x) => `K${Math.floor(x / 1000 + 1e-9)}+${D(x - 1000 * Math.floor(x / 1000 + 1e-9), 2).padStart(6, '0')}`;
   TOPO.modulo({
-    id: 'curva', grupo: 's2', unidad: 'U4', av: 1, orden: 8.1, corto: 'Curva y replanteo', titulo: 'Curva horizontal de un canal y su replanteo',
+    id: 'curva', grupo: 'comp', unidad: '', av: 1, orden: 40.3, corto: 'Curva y replanteo', titulo: 'Curva horizontal de un canal y su replanteo',
     idea: 'El trazado cambia de dirección con un arco de círculo. En campo se marca desde el PC con ángulos de deflexión, y en la curva el agua sube en el lado de afuera.',
     controles: [
       { id: 'de', et: 'Ángulo de deflexión Δ', un: '°', min: 5, max: 120, paso: 0.5, ini: 48 }, { id: 'R', et: 'Radio', un: 'm', min: 10, max: 400, paso: 1, ini: 60 }, { id: 'pi', et: 'Abscisa del PI', un: 'm', min: 500, max: 5000, paso: 0.01, ini: 1234.5 }, { id: 'c', et: 'Arco entre estacas', tipo: 'lista', ini: 10, ops: [[5, '5 m'], [10, '10 m'], [20, '20 m']] }, { id: 'b', et: 'Ancho del espejo de agua', un: 'm', min: 0.5, max: 20, paso: 0.1, ini: 4 }, { id: 'V', et: 'Velocidad del agua', un: 'm/s', min: 0.3, max: 6, paso: 0.1, ini: 1.5 }, { id: 'bl', et: 'Borde libre disponible', un: 'm', min: 0.1, max: 1.5, paso: 0.05, ini: 0.3 },

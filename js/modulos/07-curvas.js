@@ -1,10 +1,10 @@
-/* U4. Curvas de nivel, interpolación y pendiente sobre un modelo de terreno. */
+/* U5. Curvas de nivel, interpolación y pendiente sobre un modelo de terreno. */
 (function () {
   const { motor: M } = TOPO, { N, D, frac } = M, n = 65, L = 200;
   const F = { cerro: (u, v) => 50 + 38 * Math.exp(-((u - 0.55) ** 2 + (v - 0.45) ** 2) / 0.06) + 5 * Math.sin(3 * u + 1) + 4 * v, valle: (u, v) => { const c = 0.5 + 0.12 * Math.sin(5 * v); return 40 + 14 * (1 - v) + 130 * (Math.sqrt((u - c) ** 2 + 0.01) - 0.1); }, collado: (u, v) => 60 + 95 * ((u - 0.5) ** 2 - (v - 0.5) ** 2) + 6 * u };
   const Z = Object.fromEntries(Object.entries(F).map(([k, f]) => [k, Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => f(c / (n - 1), r / (n - 1))))])), cota = (t, x, y) => F[t](x / L, 1 - y / L);
   TOPO.modulo({
-    id: 'curvas', grupo: 's2', unidad: 'U4', orden: 7, corto: 'Curvas de nivel', titulo: 'Curvas de nivel y pendiente',
+    id: 'curvas', grupo: 's3', unidad: 'U5', orden: 8, corto: 'Curvas de nivel', titulo: 'Curvas de nivel y pendiente',
     idea: 'Una curva de nivel une puntos de igual cota: es la orilla que dejaría el agua a esa altura. Donde se juntan, el terreno es empinado.',
     controles: [
       { id: 't', et: 'Terreno', tipo: 'lista', ini: 'cerro', ops: [['cerro', 'Cerro'], ['valle', 'Valle con quebrada'], ['collado', 'Collado entre dos lomas']], ayuda: 'Terrenos inventados de 200 m × 200 m.' }, { id: 'eq', et: 'Equidistancia', tipo: 'lista', ini: 5, ops: [[1, '1 m'], [2, '2 m'], [5, '5 m'], [10, '10 m']] },

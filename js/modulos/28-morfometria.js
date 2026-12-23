@@ -7,7 +7,7 @@
     const ca = []; let [, r, c] = far; while (!(r === R && c === C)) { ca.push([r, c]); const [a, d] = M.VEC[q.d[r][c]]; r += a; c += d; } ca.push([R, C]); const st = M.strahler(q.z, q.d, es, ce); return { q, R, C, s, k, A: (k * ce * ce) / 1e6, pe: pe / 1000, L: far[0], far, ca, dz: q.z[far[1]][far[2]] - q.z[R][C], st, es, Lc: Object.values(st.L).reduce((a, x) => a + x, 0) / 1000 };
   };
   TOPO.modulo({
-    id: 'morfometria', grupo: 's3', unidad: 'U6', av: 1, orden: 14.2, corto: 'Morfometría y crecida', titulo: 'Morfometría de la cuenca y su hidrograma',
+    id: 'morfometria', grupo: 'comp', unidad: '', av: 1, orden: 40.8, corto: 'Morfometría y crecida', titulo: 'Morfometría de la cuenca y su hidrograma',
     idea: 'La forma, la pendiente y la red de cauces dicen qué tan rápido responde una cuenca. Con eso y el número de curva se estima la crecida que deja una tormenta.',
     controles: [
       { id: 't', et: 'Terreno', tipo: 'lista', ini: 'dos', ops: [['dos', 'Dos quebradas que se unen'], ['uno', 'Un solo cauce'], ['tres', 'Río con dos afluentes']] }, { id: 'ce', et: 'Tamaño de la celda', un: 'm', min: 20, max: 200, paso: 5, ini: 100 }, { id: 'um', et: 'Celdas para que haya cauce', un: '', min: 3, max: 60, paso: 1, ini: 10 }, { id: 'P', et: 'Lluvia de la tormenta', un: 'mm', min: 10, max: 250, paso: 1, ini: 90 }, { id: 'D', et: 'Duración efectiva', un: 'h', min: 0.1, max: 6, paso: 0.1, ini: 0.5 }, { id: 'CN', et: 'Número de curva CN', un: '', min: 40, max: 98, paso: 1, ini: 75, ayuda: 'Depende del suelo, la cobertura y la humedad previa.' }, { id: 'CF', et: 'CN después de urbanizar', un: '', min: 40, max: 98, paso: 1, ini: 88 },
